@@ -49,6 +49,7 @@ export default function AdminUsersPage() {
   const token = useAppSelector(tokenSelector);
   const currentUser = useAppSelector(userSelector);
   const canManageRoles = isCreatorUser(currentUser);
+  const canReviewRequests = canManageRoles || currentUser?.role === "admin";
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [roleBusyId, setRoleBusyId] = useState<string | null>(null);
   const [pendingAction, setPendingAction] = useState<PendingUserAction | null>(null);
@@ -250,7 +251,7 @@ export default function AdminUsersPage() {
                   </td>
                   <td className="px-4 py-3 text-end">
                     <div className="flex flex-wrap justify-end gap-2">
-                      {user.status === "pending" || user.status === "rejected" ? (
+                      {canReviewRequests && (user.status === "pending" || user.status === "rejected") ? (
                         <>
                           <Button size="sm" variant="primary" onPress={() => void approveUser(user.id)}>
                             {t("admin.approveUser")}
@@ -278,8 +279,7 @@ export default function AdminUsersPage() {
                         </Button>
                       ) : null}
                       {!canManageRoles &&
-                      user.status !== "pending" &&
-                      user.status !== "rejected" ? (
+                      (!canReviewRequests || user.status === "approved") ? (
                         <span className="text-xs text-foreground/45">—</span>
                       ) : null}
                     </div>
