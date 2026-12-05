@@ -1086,11 +1086,171 @@ html.dark .skill-logo-img {
   color: var(--content-fg);
 }
 
-.project-detail-cover {
+.gallery-layout {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gallery-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
   border-radius: 1.25rem;
   border: 1px solid var(--card-border);
-  background: var(--card-bg);
+  background: var(--tag-bg);
   box-shadow: 0 8px 28px var(--card-shadow);
+}
+
+.gallery-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-slide[data-active="true"] {
+  opacity: 1;
+}
+
+.gallery-control {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 9999px;
+  background: rgb(10 14 13 / 0.72);
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  transition: background 0.2s;
+}
+
+.gallery-control:hover {
+  background: rgb(10 14 13 / 0.92);
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: calc(50% - 1.375rem);
+}
+
+/* Phones swipe and use the thumbnails, so the arrows do not cover the picture. */
+@media (max-width: 639px) {
+  .gallery-arrow {
+    display: none;
+  }
+}
+
+.gallery-rail {
+  position: relative;
+  min-width: 0;
+}
+
+.gallery-thumbs {
+  display: flex;
+  gap: 0.625rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem;
+  scrollbar-width: thin;
+}
+
+.gallery-thumb {
+  position: relative;
+  width: 5.5rem;
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 0.75rem;
+  background: var(--tag-bg);
+  opacity: 0.65;
+  outline: 1px solid var(--card-border);
+  transition: opacity 0.2s, outline-color 0.2s;
+}
+
+.gallery-thumb:hover {
+  opacity: 1;
+}
+
+.gallery-thumb[aria-current="true"] {
+  opacity: 1;
+  outline: 3px solid var(--content-fg);
+}
+
+.gallery-thumb:focus-visible,
+.gallery-control:focus-visible {
+  opacity: 1;
+  outline: 3px solid var(--accent, #2f9e7e);
+  outline-offset: 1px;
+}
+
+@media (min-width: 768px) {
+  .gallery-layout {
+    grid-template-columns: minmax(0, 1fr) 7rem;
+  }
+
+  .gallery-thumbs-rail {
+    position: absolute;
+    inset: 0;
+    flex-direction: column;
+  }
+
+  .gallery-thumbs-rail .gallery-thumb {
+    width: 100%;
+  }
+}
+
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+  background: rgb(8 11 10 / 0.97);
+  color: #fff;
+}
+
+.gallery-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-zoom-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 0.75rem;
+}
+
+.gallery-thumbs-lightbox {
+  justify-content: safe center;
+  flex-shrink: 0;
+  padding: 0.75rem 1rem 1rem;
+}
+
+.gallery-thumbs-lightbox .gallery-thumb {
+  width: 4.5rem;
+  outline-color: rgb(255 255 255 / 0.25);
+}
+
+.gallery-thumbs-lightbox .gallery-thumb[aria-current="true"] {
+  outline-color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-slide {
+    transition: none;
+  }
 }
 
 .project-detail-lead {
